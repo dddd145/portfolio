@@ -457,6 +457,7 @@ body.is-loaded .reveal.is-visible {
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
   will-change: transform;
   transition: filter 0.15s ease;
+  max-width: none;
 }
 
 .sushi-item:hover {
