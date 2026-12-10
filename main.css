@@ -46,7 +46,7 @@ img {
   max-width: 100%;
 }
 
-/* 背景キャンバス＆グリッド */
+/* 背景キャンバス＆パララックスグリッド */
 #bgCanvas {
   position: fixed;
   inset: 0;
@@ -58,14 +58,15 @@ img {
 
 .bg-grid {
   position: fixed;
-  inset: 0;
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  inset: -32px;
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse 85% 75% at 50% 20%, #000 35%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 20%, #000 35%, transparent 100%);
   pointer-events: none;
   z-index: -2;
+  will-change: transform;
 }
 
 .cursor-glow {
@@ -80,7 +81,7 @@ img {
   z-index: -1;
 }
 
-/* スクロールバー（ネオングラデーション） */
+/* スクロールバー */
 .scroll-progress {
   position: fixed;
   top: 0;
@@ -236,7 +237,7 @@ body.is-loaded .reveal.is-visible {
 /* Hero */
 .hero {
   display: grid;
-  grid-template-columns: 1fr 300px;
+  grid-template-columns: 1fr 310px;
   gap: 48px;
   align-items: center;
   padding: 96px 0 88px;
@@ -379,28 +380,19 @@ body.is-loaded .reveal.is-visible {
   box-shadow: 0 8px 24px rgba(59, 130, 246, 0.12);
 }
 
-/* Profile Visual & Sushi Orbit */
+/* Profile Visual & Sushi Physics Orbit */
 .hero-visual {
   display: flex;
   justify-content: center;
   align-items: center;
+  will-change: transform;
 }
 
 .profile-icon-container {
   position: relative;
   width: 176px;
   height: 176px;
-  cursor: pointer;
-  animation: floatHero 5s ease-in-out infinite;
-}
-
-@keyframes floatHero {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
+  user-select: none;
 }
 
 .orbit-ring {
@@ -409,6 +401,7 @@ body.is-loaded .reveal.is-visible {
   border-radius: 50%;
   border: 1px dashed rgba(59, 130, 246, 0.28);
   animation: spinRing 30s linear infinite;
+  pointer-events: none;
   transition: inset 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
 }
 
@@ -432,29 +425,16 @@ body.is-loaded .reveal.is-visible {
   background-color: var(--surface);
   position: relative;
   z-index: 2;
+  cursor: pointer;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.35s ease,
     box-shadow 0.35s ease;
 }
 
 .profile-icon-container:hover .icon {
-  transform: scale(1.05);
+  transform: scale(1.04);
   border-color: var(--accent-cyan);
   box-shadow: 0 0 28px rgba(56, 189, 248, 0.25);
-}
-
-.profile-icon-container:hover .sushi-item {
-  animation-play-state: paused;
-  --orbit-radius: 132px;
-}
-
-@keyframes rotateAround {
-  from {
-    transform: rotate(0deg) translateX(var(--orbit-radius, 118px)) rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg) translateX(var(--orbit-radius, 118px)) rotate(-360deg);
-  }
 }
 
 .sushi-belt {
@@ -463,20 +443,46 @@ body.is-loaded .reveal.is-visible {
   left: 50%;
   width: 0;
   height: 0;
-  z-index: 1;
+  z-index: 15;
 }
 
 .sushi-item {
   position: absolute;
-  top: -18px;
-  left: -18px;
-  width: 36px;
-  height: 36px;
+  top: -19px;
+  left: -19px;
+  width: 38px;
+  height: 38px;
   object-fit: contain;
-  opacity: 0.92;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
-  animation: rotateAround 22s linear infinite;
-  animation-delay: calc(var(--i) * -1.833s);
+  cursor: grab;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+  will-change: transform;
+  transition: filter 0.15s ease;
+}
+
+.sushi-item:hover {
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.8));
+}
+
+.sushi-item:active {
+  cursor: grabbing;
+}
+
+.sushi-hint {
+  position: absolute;
+  bottom: -62px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.profile-icon-container:hover .sushi-hint {
+  opacity: 0.85;
 }
 
 /* Sections */
@@ -489,7 +495,7 @@ body.is-loaded .reveal.is-visible {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  margin-bottom: 42px;
+  margin-bottom: 32px;
 }
 
 .section-kicker {
@@ -508,10 +514,47 @@ body.is-loaded .reveal.is-visible {
   line-height: 1.2;
 }
 
+.scramble-text {
+  cursor: default;
+}
+
 .section-num {
   font-family: var(--font-mono);
   font-size: 0.85rem;
   color: var(--text-muted);
+}
+
+/* Filter Bar */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.filter-btn {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  background-color: rgba(17, 20, 28, 0.85);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  color: var(--text-main);
+  border-color: var(--accent);
+}
+
+.filter-btn.active {
+  color: #090b0f;
+  background: linear-gradient(135deg, #38bdf8, #3b82f6);
+  border-color: transparent;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.3);
 }
 
 /* Works & 3D Tilt Cards */
@@ -527,13 +570,22 @@ body.is-loaded .reveal.is-visible {
   border: 1px solid var(--border);
   border-radius: 10px;
   overflow: hidden;
-  transition: transform 0.18s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
-  will-change: transform;
+  transition: transform 0.22s ease-out, opacity 0.22s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  will-change: transform, opacity;
 }
 
 .tilt-card:hover {
   border-color: rgba(59, 130, 246, 0.55);
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), 0 0 20px rgba(59, 130, 246, 0.08);
+}
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.work-card.is-filtered-out {
+  display: none;
 }
 
 .card-spotlight {
@@ -552,11 +604,6 @@ body.is-loaded .reveal.is-visible {
 
 .tilt-card:hover .card-spotlight {
   opacity: 1;
-}
-
-.work-card {
-  display: flex;
-  flex-direction: column;
 }
 
 .work-thumb {
@@ -658,12 +705,14 @@ body.is-loaded .reveal.is-visible {
   border: 1px solid var(--border);
   padding: 2px 8px;
   border-radius: 4px;
-  transition: border-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
 
-.work-card:hover .tag-list li {
-  border-color: rgba(59, 130, 246, 0.3);
-  color: var(--text-main);
+.tag-list li:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  background-color: rgba(56, 189, 248, 0.1);
 }
 
 /* Skills */
@@ -838,7 +887,7 @@ body.is-loaded .reveal.is-visible {
     grid-template-columns: 1fr;
     text-align: center;
     padding: 60px 0;
-    gap: 48px;
+    gap: 56px;
   }
 
   .hero-title {

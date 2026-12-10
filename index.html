@@ -16,7 +16,7 @@
   <body>
     <!-- インタラクティブ背景キャンバス＆グリッド -->
     <canvas id="bgCanvas" aria-hidden="true"></canvas>
-    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-grid" id="bgGrid" aria-hidden="true"></div>
     <div class="cursor-glow" aria-hidden="true"></div>
 
     <!-- スクロール進捗バー -->
@@ -57,7 +57,7 @@
 
           <h1 class="hero-title reveal" style="--delay: 0.15s">
             <span class="gradient-text">岸本 浬</span>
-            <span class="hero-en">Kairi Kishimoto</span>
+            <span class="hero-en scramble-text" data-value="Kairi Kishimoto">Kairi Kishimoto</span>
           </h1>
 
           <div class="hero-typing reveal" style="--delay: 0.2s">
@@ -71,34 +71,35 @@
           </p>
 
           <div class="hero-links reveal" style="--delay: 0.35s">
-            <a href="https://github.com/dddd145" target="_blank" rel="noopener" class="btn btn-primary magnetic">
+            <a href="https://github.com/dddd145" target="_blank" rel="noopener" class="btn btn-primary">
               <span>GitHub (@dddd145)</span>
               <span class="btn-arrow">↗</span>
             </a>
-            <a href="mailto:k.kairi727@gmail.com" class="btn btn-secondary magnetic">
+            <a href="mailto:k.kairi727@gmail.com" class="btn btn-secondary">
               <span>k.kairi727@gmail.com</span>
             </a>
           </div>
         </div>
 
-        <div class="hero-visual reveal" style="--delay: 0.25s">
-          <div class="profile-icon-container" title="Hover to expand & pause orbit">
+        <div class="hero-visual reveal" id="heroParallax" style="--delay: 0.25s">
+          <div class="profile-icon-container" id="sushiOrbitZone" title="Click sushi to launch / Scroll to spin / Double-click icon to burst">
             <div class="orbit-ring"></div>
-            <img src="img/icon.png" alt="Kairi Kishimoto" class="icon" />
-            <div class="sushi-belt" aria-hidden="true">
-              <img src="img/sushis/sushi1.png" alt="" class="sushi-item" style="--i: 1" />
-              <img src="img/sushis/sushi2.png" alt="" class="sushi-item" style="--i: 2" />
-              <img src="img/sushis/sushi3.png" alt="" class="sushi-item" style="--i: 3" />
-              <img src="img/sushis/sushi4.png" alt="" class="sushi-item" style="--i: 4" />
-              <img src="img/sushis/sushi5.png" alt="" class="sushi-item" style="--i: 5" />
-              <img src="img/sushis/sushi6.png" alt="" class="sushi-item" style="--i: 6" />
-              <img src="img/sushis/sushi7.png" alt="" class="sushi-item" style="--i: 7" />
-              <img src="img/sushis/sushi8.png" alt="" class="sushi-item" style="--i: 8" />
-              <img src="img/sushis/sushi9.png" alt="" class="sushi-item" style="--i: 9" />
-              <img src="img/sushis/sushi10.png" alt="" class="sushi-item" style="--i: 10" />
-              <img src="img/sushis/sushi11.png" alt="" class="sushi-item" style="--i: 11" />
-              <img src="img/sushis/sushi12.png" alt="" class="sushi-item" style="--i: 12" />
+            <img src="img/icon.png" alt="Kairi Kishimoto" class="icon" id="profileIcon" />
+            <div class="sushi-belt" id="sushiBelt">
+              <img src="img/sushis/sushi1.png" alt="sushi" class="sushi-item" />
+              <img src="img/sushis/sushi2.png" alt="sushi" class="sushi-item" />
+              <img src="img/sushis/sushi3.png" alt="sushi" class="sushi-item" />
+              <img src="img/sushis/sushi4.png" alt="sushi" class="sushi-item" />
+              <img src="img/sushis/sushi5.png" alt="sushi" class="sushi-item" />
+              <img src="img/sushis/sushi6.png" alt="sushi" class="sushi-item" />
+              <img src="img/sushis/sushi7.png" alt="sushi" class="sushi-item" />
+              <img src="img/sushis/sushi8.png" alt="sushi" class="sushi-item" />
+              <img src="img/sushis/sushi9.png" alt="sushi" class="sushi-item" />
+              <img src="img/sushis/sushi10.png" alt="sushi" class="sushi-item" />
+              <img src="img/sushis/sushi11.png" alt="sushi" class="sushi-item" />
+              <img src="img/sushis/sushi12.png" alt="sushi" class="sushi-item" />
             </div>
+            <span class="sushi-hint">Click sushi / Wheel spin</span>
           </div>
         </div>
       </section>
@@ -107,14 +108,24 @@
       <section id="works" class="section">
         <div class="section-header reveal">
           <div>
-            <span class="section-kicker">SELECTED PROJECTS</span>
-            <h2>Works</h2>
+            <span class="section-kicker scramble-text" data-value="SELECTED PROJECTS">SELECTED PROJECTS</span>
+            <h2 class="scramble-text" data-value="Works">Works</h2>
           </div>
           <span class="section-num">01</span>
         </div>
 
-        <div class="works-grid">
-          <article class="work-card tilt-card reveal">
+        <!-- タグ絞り込みバー -->
+        <div class="filter-bar reveal" id="filterBar">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="Python">Python</button>
+          <button type="button" class="filter-btn" data-filter="JavaScript">JavaScript</button>
+          <button type="button" class="filter-btn" data-filter="Game Dev">Game Dev</button>
+          <button type="button" class="filter-btn" data-filter="CLI">CLI</button>
+          <button type="button" class="filter-btn" data-filter="Simulation">Simulation</button>
+        </div>
+
+        <div class="works-grid" id="worksGrid">
+          <article class="work-card tilt-card reveal" data-tags="Web App,Task Management,JavaScript">
             <div class="card-spotlight"></div>
             <div class="work-thumb">
               <img
@@ -135,14 +146,14 @@
                 タスクの作成・完了管理・整理をシンプルに行えるタスク管理アプリケーション。日常の作業や学習タスクをスムーズに扱うためのUI・データ管理を実装。
               </p>
               <ul class="tag-list">
-                <li>Web App</li>
-                <li>Task Management</li>
-                <li>JavaScript</li>
+                <li data-tag="Web App">Web App</li>
+                <li data-tag="Task Management">Task Management</li>
+                <li data-tag="JavaScript">JavaScript</li>
               </ul>
             </div>
           </article>
 
-          <article class="work-card tilt-card reveal" style="--delay: 0.08s">
+          <article class="work-card tilt-card reveal" data-tags="Python,PySide6,OpenCV">
             <div class="card-spotlight"></div>
             <div class="work-thumb">
               <img src="img/work_paint.png" alt="お絵描きソフト" />
@@ -156,14 +167,14 @@
                 Python・OpenCV・PySide6で開発した軽量ペイントおよび画像編集アプリ。筆圧シミュレーションやアフィン変換による座標操作を実装。
               </p>
               <ul class="tag-list">
-                <li>Python</li>
-                <li>PySide6</li>
-                <li>OpenCV</li>
+                <li data-tag="Python">Python</li>
+                <li data-tag="PySide6">PySide6</li>
+                <li data-tag="OpenCV">OpenCV</li>
               </ul>
             </div>
           </article>
 
-          <article class="work-card tilt-card reveal">
+          <article class="work-card tilt-card reveal" data-tags="Python,pygame,Game Dev">
             <div class="card-spotlight"></div>
             <div class="work-thumb">
               <img src="img/work_cr.png" alt="Command Runner" />
@@ -177,14 +188,14 @@
                 テキストコマンドを入力してキャラクターを操作するサイドビューアクションゲーム。快適性を高めるためコマンド履歴や入力補完機能も実装。
               </p>
               <ul class="tag-list">
-                <li>Python</li>
-                <li>pygame</li>
-                <li>Game Dev</li>
+                <li data-tag="Python">Python</li>
+                <li data-tag="pygame">pygame</li>
+                <li data-tag="Game Dev">Game Dev</li>
               </ul>
             </div>
           </article>
 
-          <article class="work-card tilt-card reveal" style="--delay: 0.08s">
+          <article class="work-card tilt-card reveal" data-tags="Python,pygame,Simulation">
             <div class="card-spotlight"></div>
             <div class="work-thumb">
               <img src="img/work_clock.png" alt="超高速時計シミュレーション" />
@@ -198,14 +209,14 @@
                 時計の針を増やしていった際の先端速度を計算・可視化するシミュレーター。スライダーとボタンでパラメータをリアルタイムに操作可能（相対論は非考慮）。
               </p>
               <ul class="tag-list">
-                <li>Python</li>
-                <li>pygame</li>
-                <li>Simulation</li>
+                <li data-tag="Python">Python</li>
+                <li data-tag="pygame">pygame</li>
+                <li data-tag="Simulation">Simulation</li>
               </ul>
             </div>
           </article>
 
-          <article class="work-card tilt-card reveal">
+          <article class="work-card tilt-card reveal" data-tags="Python,Algorithm,CLI,Game Dev">
             <div class="card-spotlight"></div>
             <div class="work-thumb">
               <img src="img/work_maze.png" alt="自動生成型コンソール迷路ゲーム" />
@@ -219,14 +230,14 @@
                 「棒倒し法」アルゴリズムを用いた無限ステージ制の迷路探索ゲーム。ステージクリアごとに新しい迷路を自動生成。
               </p>
               <ul class="tag-list">
-                <li>Python</li>
-                <li>Algorithm</li>
-                <li>CLI</li>
+                <li data-tag="Python">Python</li>
+                <li data-tag="Algorithm">Algorithm</li>
+                <li data-tag="CLI">CLI</li>
               </ul>
             </div>
           </article>
 
-          <article class="work-card tilt-card reveal" style="--delay: 0.08s">
+          <article class="work-card tilt-card reveal" data-tags="Python,Google Colab,CLI,Game Dev">
             <div class="card-spotlight"></div>
             <div class="work-thumb">
               <img src="img/work_colab.png" alt="対話型コンソールRPGゲーム" />
@@ -240,9 +251,9 @@
                 Google Colaboratory上で動作するテキストベースRPG。戦闘、回復、装備強化などのゲームサイクルをオブジェクト指向の基礎を取り入れて構築。
               </p>
               <ul class="tag-list">
-                <li>Python</li>
-                <li>Google Colab</li>
-                <li>CLI</li>
+                <li data-tag="Python">Python</li>
+                <li data-tag="Google Colab">Google Colab</li>
+                <li data-tag="CLI">CLI</li>
               </ul>
             </div>
           </article>
@@ -253,8 +264,8 @@
       <section id="skills" class="section">
         <div class="section-header reveal">
           <div>
-            <span class="section-kicker">TECHNICAL STACK</span>
-            <h2>Skills</h2>
+            <span class="section-kicker scramble-text" data-value="TECHNICAL STACK">TECHNICAL STACK</span>
+            <h2 class="scramble-text" data-value="Skills">Skills</h2>
           </div>
           <span class="section-num">02</span>
         </div>
@@ -322,8 +333,8 @@
       <section id="certifications" class="section">
         <div class="section-header reveal">
           <div>
-            <span class="section-kicker">QUALIFICATIONS</span>
-            <h2>Certifications</h2>
+            <span class="section-kicker scramble-text" data-value="QUALIFICATIONS">QUALIFICATIONS</span>
+            <h2 class="scramble-text" data-value="Certifications">Certifications</h2>
           </div>
           <span class="section-num">03</span>
         </div>
@@ -378,8 +389,8 @@
       <section id="contact" class="section contact-section">
         <div class="section-header reveal">
           <div>
-            <span class="section-kicker">GET IN TOUCH</span>
-            <h2>Contact</h2>
+            <span class="section-kicker scramble-text" data-value="GET IN TOUCH">GET IN TOUCH</span>
+            <h2 class="scramble-text" data-value="Contact">Contact</h2>
           </div>
           <span class="section-num">04</span>
         </div>
@@ -410,7 +421,7 @@
       (function () {
         const curtain = document.getElementById("introCurtain");
         const textEl = document.getElementById("introText");
-        const command = "init kairi-kishimoto.portfolio --interactive";
+        const command = "init kairi-kishimoto.portfolio --physics --scramble";
         let i = 0;
 
         function typeChar() {
@@ -469,12 +480,239 @@
         setTimeout(loop, 600);
       })();
 
-      // 3. 背景パーティクルネットワーク（マウスと繋がる）
+      // 3. スクランブルテキスト（暗号解読エフェクト）
+      function runScramble(el) {
+        const original = el.dataset.value || el.textContent;
+        const chars = "!<>-_\\/[]{}—=+*^?#0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        let iteration = 0;
+        clearInterval(el._scrambleTimer);
+
+        el._scrambleTimer = setInterval(() => {
+          el.textContent = original
+            .split("")
+            .map((char, index) => {
+              if (char === " ") return " ";
+              if (index < iteration) return original[index];
+              return chars[Math.floor(Math.random() * chars.length)];
+            })
+            .join("");
+
+          if (iteration >= original.length) {
+            clearInterval(el._scrambleTimer);
+            el.textContent = original;
+          }
+          iteration += 1 / 2;
+        }, 28);
+      }
+
+      document.querySelectorAll(".scramble-text").forEach((el) => {
+        el.addEventListener("pointerenter", () => runScramble(el));
+      });
+
+      // 4. 寿司物理エンジン（公転・ホイール加速・クリック発射・重力バウンド・帰還）
+      (function () {
+        const orbitZone = document.getElementById("sushiOrbitZone");
+        const profileIcon = document.getElementById("profileIcon");
+        const sushiEls = Array.from(document.querySelectorAll(".sushi-item"));
+        const count = sushiEls.length;
+
+        let baseAngularVel = 0.0045;
+        let angularVel = baseAngularVel;
+        let orbitRadius = 118;
+        let targetRadius = 118;
+        let isHovered = false;
+
+        const sushis = sushiEls.map((el, i) => {
+          const angle = (Math.PI * 2 * i) / count;
+          return {
+            el,
+            angle,
+            x: Math.cos(angle) * orbitRadius,
+            y: Math.sin(angle) * orbitRadius,
+            vx: 0,
+            vy: 0,
+            rot: 0,
+            vrot: 0,
+            mode: "orbit", // "orbit" | "free" | "return"
+            timer: 0
+          };
+        });
+
+        function launchSushi(s, burst = false) {
+          s.mode = "free";
+          s.timer = 190 + Math.random() * 60; // 約3〜4秒間バウンド後に帰還
+          const outAngle = burst ? s.angle + (Math.random() - 0.5) * 0.5 : Math.atan2(s.y, s.x) + (Math.random() - 0.5) * 0.9;
+          const speed = burst ? 9 + Math.random() * 7 : 7 + Math.random() * 6;
+          s.vx = Math.cos(outAngle) * speed;
+          s.vy = Math.sin(outAngle) * speed - 5;
+          s.vrot = (Math.random() - 0.5) * 24;
+        }
+
+        sushis.forEach((s) => {
+          s.el.addEventListener("pointerdown", (e) => {
+            e.stopPropagation();
+            launchSushi(s, false);
+          });
+        });
+
+        profileIcon.addEventListener("dblclick", () => {
+          sushis.forEach((s) => launchSushi(s, true));
+        });
+
+        orbitZone.addEventListener("pointerenter", () => {
+          isHovered = true;
+          targetRadius = 134;
+        });
+
+        orbitZone.addEventListener("pointerleave", () => {
+          isHovered = false;
+          targetRadius = 118;
+        });
+
+        orbitZone.addEventListener(
+          "wheel",
+          (e) => {
+            e.preventDefault();
+            angularVel += e.deltaY * 0.00025;
+            angularVel = Math.max(-0.18, Math.min(0.18, angularVel));
+          },
+          { passive: false }
+        );
+
+        function updatePhysics() {
+          // 回転速度と軌道半径の減衰・補間
+          const targetVel = isHovered ? 0.001 : baseAngularVel;
+          angularVel += (targetVel - angularVel) * 0.04;
+          orbitRadius += (targetRadius - orbitRadius) * 0.1;
+
+          const zoneRect = orbitZone.getBoundingClientRect();
+          const centerX = zoneRect.left + zoneRect.width / 2;
+          const centerY = zoneRect.top + zoneRect.height / 2;
+
+          sushis.forEach((s) => {
+            s.angle += angularVel;
+            const targetX = Math.cos(s.angle) * orbitRadius;
+            const targetY = Math.sin(s.angle) * orbitRadius;
+
+            if (s.mode === "orbit") {
+              s.x = targetX;
+              s.y = targetY;
+              s.rot *= 0.9;
+            } else if (s.mode === "free") {
+              s.vy += 0.35; // 重力
+              s.vx *= 0.992;
+              s.x += s.vx;
+              s.y += s.vy;
+              s.rot += s.vrot;
+
+              // 画面端でのバウンド判定
+              const screenX = centerX + s.x;
+              const screenY = centerY + s.y;
+              const margin = 20;
+
+              if (screenX < margin) {
+                s.x = margin - centerX;
+                s.vx = Math.abs(s.vx) * 0.78;
+                s.vrot *= -0.8;
+              } else if (screenX > window.innerWidth - margin) {
+                s.x = window.innerWidth - margin - centerX;
+                s.vx = -Math.abs(s.vx) * 0.78;
+                s.vrot *= -0.8;
+              }
+
+              if (screenY > window.innerHeight - margin) {
+                s.y = window.innerHeight - margin - centerY;
+                s.vy = -Math.abs(s.vy) * 0.72;
+                s.vx *= 0.92;
+                s.vrot *= 0.85;
+              } else if (screenY < margin) {
+                s.y = margin - centerY;
+                s.vy = Math.abs(s.vy) * 0.72;
+              }
+
+              s.timer--;
+              if (s.timer <= 0) {
+                s.mode = "return";
+              }
+            } else if (s.mode === "return") {
+              // 元の軌道位置へスプリング補間で帰還
+              s.x += (targetX - s.x) * 0.12;
+              s.y += (targetY - s.y) * 0.12;
+              s.rot += (0 - s.rot) * 0.15;
+
+              if (Math.hypot(targetX - s.x, targetY - s.y) < 1.5) {
+                s.mode = "orbit";
+                s.rot = 0;
+              }
+            }
+
+            s.el.style.transform = `translate3d(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px, 0) rotate(${s.rot.toFixed(1)}deg)`;
+          });
+
+          requestAnimationFrame(updatePhysics);
+        }
+
+        requestAnimationFrame(updatePhysics);
+      })();
+
+      // 5. Works タグ絞り込み機能
+      (function () {
+        const filterBtns = document.querySelectorAll(".filter-btn");
+        const cards = document.querySelectorAll(".work-card");
+
+        function applyFilter(filter) {
+          filterBtns.forEach((btn) => {
+            btn.classList.toggle("active", btn.dataset.filter === filter);
+          });
+
+          cards.forEach((card) => {
+            const tags = (card.dataset.tags || "").split(",");
+            const matched = filter === "all" || tags.includes(filter);
+
+            if (matched) {
+              card.classList.remove("is-filtered-out");
+              requestAnimationFrame(() => {
+                card.style.opacity = "1";
+                card.style.transform = "scale(1)";
+              });
+            } else {
+              card.style.opacity = "0";
+              card.style.transform = "scale(0.95)";
+              setTimeout(() => {
+                if (card.style.opacity === "0") {
+                  card.classList.add("is-filtered-out");
+                }
+              }, 220);
+            }
+          });
+        }
+
+        filterBtns.forEach((btn) => {
+          btn.addEventListener("click", () => applyFilter(btn.dataset.filter));
+        });
+
+        // カード内のタグクリックでも絞り込み連動
+        document.querySelectorAll(".tag-list li").forEach((tagEl) => {
+          tagEl.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const tag = tagEl.dataset.tag;
+            const targetBtn = Array.from(filterBtns).find((b) => b.dataset.filter === tag);
+            applyFilter(targetBtn ? tag : "all");
+          });
+        });
+      })();
+
+      // 6. 背景パーティクルネットワーク & 3層パララックス
       (function () {
         const canvas = document.getElementById("bgCanvas");
         const ctx = canvas.getContext("2d");
+        const bgGrid = document.getElementById("bgGrid");
+        const heroParallax = document.getElementById("heroParallax");
+
         let width, height, particles;
         const mouse = { x: -9999, y: -9999 };
+        const normMouse = { x: 0, y: 0 };
+        const smoothParallax = { x: 0, y: 0 };
 
         function resize() {
           width = canvas.width = window.innerWidth;
@@ -488,12 +726,24 @@
             y: Math.random() * height,
             vx: (Math.random() - 0.5) * 0.45,
             vy: (Math.random() - 0.5) * 0.45,
-            size: Math.random() * 1.6 + 0.6
+            size: Math.random() * 1.6 + 0.6,
+            depth: Math.random() * 0.8 + 0.4
           }));
         }
 
         function animate() {
           ctx.clearRect(0, 0, width, height);
+
+          // パララックス平滑化
+          smoothParallax.x += (normMouse.x - smoothParallax.x) * 0.06;
+          smoothParallax.y += (normMouse.y - smoothParallax.y) * 0.06;
+
+          if (bgGrid) {
+            bgGrid.style.transform = `translate3d(${smoothParallax.x * -18}px, ${smoothParallax.y * -18}px, 0)`;
+          }
+          if (heroParallax) {
+            heroParallax.style.transform = `translate3d(${smoothParallax.x * 16}px, ${smoothParallax.y * 16}px, 0)`;
+          }
 
           for (let i = 0; i < particles.length; i++) {
             const p = particles[i];
@@ -503,30 +753,33 @@
             if (p.x < 0 || p.x > width) p.vx *= -1;
             if (p.y < 0 || p.y > height) p.vy *= -1;
 
+            const px = p.x + smoothParallax.x * 26 * p.depth;
+            const py = p.y + smoothParallax.y * 26 * p.depth;
+
             ctx.beginPath();
-            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.arc(px, py, p.size, 0, Math.PI * 2);
             ctx.fillStyle = "rgba(96, 165, 250, 0.35)";
             ctx.fill();
 
-            // 粒子同士の接続
             for (let j = i + 1; j < particles.length; j++) {
               const p2 = particles[j];
-              const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+              const p2x = p2.x + smoothParallax.x * 26 * p2.depth;
+              const p2y = p2.y + smoothParallax.y * 26 * p2.depth;
+              const dist = Math.hypot(px - p2x, py - p2y);
               if (dist < 120) {
                 ctx.beginPath();
-                ctx.moveTo(p.x, p.y);
-                ctx.lineTo(p2.x, p2.y);
+                ctx.moveTo(px, py);
+                ctx.lineTo(p2x, p2y);
                 ctx.strokeStyle = `rgba(59, 130, 246, ${(1 - dist / 120) * 0.14})`;
                 ctx.lineWidth = 0.8;
                 ctx.stroke();
               }
             }
 
-            // マウスとの接続
-            const mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+            const mDist = Math.hypot(px - mouse.x, py - mouse.y);
             if (mDist < 170) {
               ctx.beginPath();
-              ctx.moveTo(p.x, p.y);
+              ctx.moveTo(px, py);
               ctx.lineTo(mouse.x, mouse.y);
               ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - mDist / 170) * 0.35})`;
               ctx.lineWidth = 1;
@@ -540,17 +793,26 @@
           resize();
           initParticles();
         });
-        window.addEventListener("pointermove", (e) => {
-          mouse.x = e.clientX;
-          mouse.y = e.clientY;
-        }, { passive: true });
+
+        window.addEventListener(
+          "pointermove",
+          (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+            normMouse.x = (e.clientX / window.innerWidth - 0.5) * 2;
+            normMouse.y = (e.clientY / window.innerHeight - 0.5) * 2;
+            document.documentElement.style.setProperty("--mouse-x", `${e.clientX}px`);
+            document.documentElement.style.setProperty("--mouse-y", `${e.clientY}px`);
+          },
+          { passive: true }
+        );
 
         resize();
         initParticles();
         animate();
       })();
 
-      // 4. カードの3Dチルト＆スポットライトエフェクト
+      // 7. カードの3Dチルト＆スポットライト
       document.querySelectorAll(".tilt-card").forEach((card) => {
         card.addEventListener("pointermove", (e) => {
           const rect = card.getBoundingClientRect();
@@ -570,12 +832,13 @@
         });
       });
 
-      // 5. スクロール出現アニメーション & ナビゲーション現在地ハイライト
+      // 8. スクロール出現（＋スクランブル発火）＆ナビハイライト
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               entry.target.classList.add("is-visible");
+              entry.target.querySelectorAll(".scramble-text").forEach((el) => runScramble(el));
               observer.unobserve(entry.target);
             }
           });
@@ -604,15 +867,6 @@
           navLinks.forEach((link) => {
             link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
           });
-        },
-        { passive: true }
-      );
-
-      document.addEventListener(
-        "pointermove",
-        (e) => {
-          document.documentElement.style.setProperty("--mouse-x", `${e.clientX}px`);
-          document.documentElement.style.setProperty("--mouse-y", `${e.clientY}px`);
         },
         { passive: true }
       );
